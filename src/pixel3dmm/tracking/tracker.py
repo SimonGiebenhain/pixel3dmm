@@ -560,7 +560,7 @@ class Tracker(object):
 
         params.append({'params': self.jaw.parameters(), 'lr': self.config.lr_jaw * lr_scale, 'name': ['jaw']})
         if include_neck:
-            params.append({'params': self.neck.parameters(), 'lr':  self.config.lr_neck, 'name': ['jaw']})
+            params.append({'params': self.neck.parameters(), 'lr':  self.config.lr_neck, 'name': ['neck']})
 
         if not self.config.global_camera:
             params.append({'params': self.focal_length.parameters(), 'lr': self.config.lr_f * lr_scale_id_related,
@@ -1076,14 +1076,14 @@ class Tracker(object):
             if is_joint and p == int(iters*0.5):
 
                 for pgroup in optimizer.param_groups:
-                    if pgroup['name'] in ['t', 'R', 'jaw']:
+                    if any(name in pgroup['name'] for name in ('t', 'R', 'jaw')):
                         pgroup['lr'] = pgroup['lr'] / 10
                         print(f'LR Reduce at iter {p}, for pgroup {pgroup["name"]}')
                     else:
                         pgroup['lr'] = pgroup['lr'] / 2
             if is_joint and p == int(iters *0.75):
                 for pgroup in optimizer.param_groups:
-                    if pgroup['name'] in ['t', 'R', 'jaw']:
+                    if any(name in pgroup['name'] for name in ('t', 'R', 'jaw')):
                         pgroup['lr'] = pgroup['lr'] / 5
                         print(f'LR Reduce at iter {p}, for pgroup {pgroup["name"]}')
                     else:
@@ -1091,7 +1091,7 @@ class Tracker(object):
 
             if is_joint and p == int(iters *0.9):
                 for pgroup in optimizer.param_groups:
-                    if pgroup['name'] in ['t', 'R', 'jaw']:
+                    if any(name in pgroup['name'] for name in ('t', 'R', 'jaw')):
                         pgroup['lr'] = pgroup['lr'] / 2
                         print(f'LR Reduce at iter {p}, for pgroup {pgroup["name"]}')
                     else:
